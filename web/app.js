@@ -174,7 +174,7 @@ function presentHeading(heading, quality = true) {
   if (!ar) return;
   ar.haveSensor = true;
   if (!Number.isFinite(heading) || !quality) {
-    arrow.hidden = true;
+    arrow.setAttribute('hidden', '');
     cameraView.classList.remove('aligned');
     if (ar.ready) updateText('ar-status', quality ? 'Tegakkan telefon dan halakan kamera ke hadapan.'
       : 'Gerakkan telefon dalam bentuk angka 8 untuk menentukur kompas.');
@@ -185,7 +185,7 @@ function presentHeading(heading, quality = true) {
   const delta = turnBy(ar.bearing, heading);
   ar.rotation += turnBy(delta, ar.rotation);
   arrow.style.transform = 'rotate(' + ar.rotation + 'deg)';
-  arrow.hidden = false;
+  arrow.removeAttribute('hidden');
   const aligned = Math.abs(delta) <= 5;
   cameraView.classList.toggle('aligned', aligned);
   updateText('ar-status', aligned ? 'Anda menghadap kiblat.' :
@@ -211,7 +211,7 @@ function stopAR() {
   window.removeEventListener('deviceorientation', orientation);
   native?.stopHeading();
   video.srcObject = null;
-  arrow.hidden = true;
+  arrow.setAttribute('hidden', '');
   cameraView.classList.remove('aligned');
   updateText('ar-bearing', '');
 }

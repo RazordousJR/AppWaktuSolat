@@ -93,8 +93,12 @@ try {
   }, value);
   await heading(qiblaBearing + 70);
   await mobile.page.getByText(/Pusing ke kiri 70°/).waitFor();
+  assert.ok(await mobile.page.locator('#ar-arrow').isVisible());
+  const turning = await mobile.page.locator('#ar-arrow').evaluate((arrow) => arrow.style.transform);
+  assert.ok(Math.abs(Number.parseFloat(turning.slice(7)) + 70) < 0.1);
   await heading(qiblaBearing);
   await mobile.page.getByText('Anda menghadap kiblat.').waitFor();
+  assert.ok(await mobile.page.locator('#ar-arrow').isVisible());
   await mobile.page.screenshot({ path: path('pelayar-kiblat-ar.png') });
   const track = await mobile.page.evaluateHandle(() => document.querySelector('#camera').srcObject.getVideoTracks()[0]);
   await mobile.page.getByRole('button', { name: 'Tutup kamera' }).click();
