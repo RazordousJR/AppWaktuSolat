@@ -144,9 +144,16 @@ public final class MainActivity extends Activity implements SensorEventListener 
         @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             Uri url = request.getUrl();
             if (isLocal(url)) return false;
-            if (request.isForMainFrame() && "https".equals(url.getScheme())
-                && "www.e-solat.gov.my".equals(url.getHost())) {
-                try { startActivity(new Intent(Intent.ACTION_VIEW, url)); }
+            if (!request.isForMainFrame()) return true;
+            boolean email = "mailto:razordous@gmail.com".equals(url.toString());
+            String host = url.getHost();
+            String path = url.getPath();
+            boolean externalWeb = "https".equals(url.getScheme()) &&
+                ("www.e-solat.gov.my".equals(host) || "www.asyrani.com".equals(host)
+                || ("github.com".equals(host) && path != null
+                    && (path.equals("/RazordousJR/AppWaktuSolat") || path.startsWith("/RazordousJR/AppWaktuSolat/"))));
+            if (email || externalWeb) {
+                try { startActivity(new Intent(email ? Intent.ACTION_SENDTO : Intent.ACTION_VIEW, url)); }
                 catch (android.content.ActivityNotFoundException ignored) { /* No external browser. */ }
             }
             return true;

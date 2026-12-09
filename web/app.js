@@ -64,6 +64,8 @@ if (androidTools) {
   updatePrayerOptions();
 }
 setupPhoto(androidTools);
+$('open-credits').onclick = () => $('credits-dialog').showModal();
+$('close-credits').onclick = () => $('credits-dialog').close();
 function tick() {
   const now = new Date();
   const date = isoDay(now);

@@ -143,10 +143,20 @@ try {
   await tools.page.getByRole('button', { name: 'Kongsi ke Instagram' }).click();
   await tools.page.waitForFunction(() => window.testAndroid.calls.some(([key, jpeg, length]) => key === 'photo' && jpeg && length > 100));
   await tools.page.locator('#photo-dialog').screenshot({ path: path('pelayar-pratonton-foto.png') });
+  await tools.page.getByRole('button', { name: 'Tutup gambar' }).click();
+  await tools.page.getByRole('button', { name: 'Kredit aplikasi' }).click();
+  const credits = tools.page.getByRole('dialog', { name: 'Kredit aplikasi' });
+  await credits.getByText('All Rights Reserved by Hamzah Asyrani Sulaiman', { exact: true }).waitFor();
+  assert.equal(await credits.getByRole('link', { name: 'razordous@gmail.com' }).getAttribute('href'), 'mailto:razordous@gmail.com');
+  assert.equal(await credits.getByRole('link', { name: 'www.asyrani.com' }).getAttribute('href'), 'https://www.asyrani.com/');
+  await credits.screenshot({ path: path('pelayar-kredit-1.1.1.png') });
+  await tools.page.getByRole('button', { name: 'Tutup kredit' }).click();
+  assert.equal(await credits.isVisible(), false);
   await tools.context.close();
   assert.deepEqual(seenErrors, []);
   log.push('Peringatan dan azan: dua suis bebas, aliran izin notifikasi dan penggera tepat (Android disimulasi).');
   log.push('Kamera: tangkap, pratonton, ambil semula dan serahkan JPEG ke fungsi kongsi (Android disimulasi).');
+  log.push('Kredit: paparan dibuka dan ditutup; nama, e-mel dan pautan laman dipadankan.');
   await writeFile(new URL('ujian-pelayar.txt', evidence), log.join('\n') + '\n');
   console.log(log.join('\n'));
 } finally {

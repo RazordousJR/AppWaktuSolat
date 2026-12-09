@@ -95,6 +95,9 @@
       </section>
     </div>
   </main>
+  <footer class="site-footer">
+    <button type="button" id="open-credits" class="credits-link" aria-haspopup="dialog">Kredit aplikasi</button>
+  </footer>
   <dialog id="location-dialog" aria-labelledby="location-title">
     <div class="dialog-header"><h2 id="location-title">Lokasi solat</h2><button type="button" class="icon-button" id="close-location" aria-label="Tutup lokasi"><svg aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button></div>
     <p id="location-detail" role="status"></p>
@@ -126,6 +129,21 @@
       <button type="button" class="primary" id="capture-photo" disabled>Tangkap gambar</button>
       <button type="button" class="secondary" id="retake-photo" hidden>Ambil semula</button>
       <button type="button" class="primary" id="share-photo" hidden>Kongsi ke Instagram</button>
+    </div>
+  </dialog>
+  <dialog id="credits-dialog" aria-labelledby="credits-title">
+    <div class="dialog-header">
+      <h2 id="credits-title">Kredit aplikasi</h2>
+      <button type="button" class="icon-button" id="close-credits" aria-label="Tutup kredit"><svg aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button>
+    </div>
+    <p class="credits-owner">All Rights Reserved by Hamzah Asyrani Sulaiman</p>
+    <ul class="credits-contacts">
+      <li><a href="mailto:razordous@gmail.com">razordous@gmail.com</a></li>
+      <li><a href="https://www.asyrani.com/">www.asyrani.com</a></li>
+    </ul>
+    <div class="credits-sources">
+      <a href="https://github.com/RazordousJR/AppWaktuSolat/blob/main/LICENSE">Kod sumber · Lesen MIT</a>
+      <a href="https://github.com/RazordousJR/AppWaktuSolat#lesen">Sumber data dan rakaman azan</a>
     </div>
   </dialog>
 </body>
