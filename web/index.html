@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5ee">
+  <meta name="color-scheme" content="light">
+  <title>Waktu Solat Malaysia</title>
+  <link rel="icon" href="/assets/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Halaman utama Waktu Solat">
+        <span class="brand-mark"><svg aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>
+        <span>Waktu Solat <small>Malaysia</small></span>
+      </a>
+      <button type="button" class="location-button" id="open-location">
+        <svg aria-hidden="true"><use href="/assets/icons.svg#pin"/></svg>
+        <span id="top-zone">Pilih zon</span>
+        <svg class="chevron" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <h1>Waktu solat hari ini</h1>
+        <p id="today"></p>
+      </div>
+      <div class="zone-line" aria-live="polite"><span id="zone-status">Mencari lokasi…</span></div>
+    </div>
+    <section class="hero" aria-label="Waktu solat seterusnya">
+      <div class="hero-content">
+        <div class="hero-label"><span></span> SOLAT SETERUSNYA</div>
+        <h2 id="next-name">—</h2>
+        <p class="hero-clock" id="next-time">—</p>
+        <p class="hero-countdown" id="next-count"></p>
+      </div>
+    </section>
+    <section class="prayer-section" aria-labelledby="prayer-title">
+      <div class="section-heading">
+        <h2 id="prayer-title">Jadual solat</h2>
+        <a href="https://www.e-solat.gov.my/" target="_blank" rel="noopener">Sumber e-Solat JAKIM <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+      </div>
+      <p id="schedule-status" role="status"></p>
+      <ul class="prayers" id="prayers"></ul>
+    </section>
+    <div class="features">
+      <section class="feature ramadan" aria-labelledby="ramadan-title">
+        <div class="feature-heading">
+          <span class="feature-icon"><svg aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg></span>
+          <h2 id="ramadan-title">Menjelang Ramadan</h2>
+        </div>
+        <div class="ramadan-number" id="ramadan-count"></div>
+        <a id="ramadan-date" target="_blank" rel="noopener"></a>
+        <p>Tertakluk pada pengisytiharan rasmi.</p>
+        <span class="ramadan-decoration" aria-hidden="true"></span>
+      </section>
+      <section class="feature qibla" aria-labelledby="qibla-title">
+        <div class="feature-heading">
+          <span class="feature-icon"><svg aria-hidden="true"><use href="/assets/icons.svg#compass"/></svg></span>
+          <h2 id="qibla-title">Arah kiblat</h2>
+        </div>
+        <p>Ikut anak panah pada paparan kamera untuk menghadap Kaabah.</p>
+        <button type="button" class="primary" id="open-ar"><svg aria-hidden="true"><use href="/assets/icons.svg#camera"/></svg> Buka Kamera AR</button>
+        <div class="compass-decoration" aria-hidden="true"><svg><use href="/assets/icons.svg#arrow"/></svg></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="location-dialog" aria-labelledby="location-title">
+    <div class="dialog-header"><h2 id="location-title">Lokasi solat</h2><button type="button" class="icon-button" id="close-location" aria-label="Tutup lokasi"><svg aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button></div>
+    <p id="location-detail" role="status"></p>
+    <button type="button" id="use-gps" class="primary"><svg aria-hidden="true"><use href="/assets/icons.svg#pin"/></svg> Guna lokasi saya</button>
+    <form id="zone-form">
+      <label for="zone-choice">Atau pilih zon e-Solat</label>
+      <select id="zone-choice" required></select>
+      <button type="submit" class="secondary">Papar jadual zon</button>
+    </form>
+  </dialog>
+  <dialog id="ar-dialog" aria-labelledby="ar-title">
+    <div class="dialog-header"><h2 id="ar-title">Arah kiblat AR</h2><button type="button" class="icon-button" id="close-ar" aria-label="Tutup kamera"><svg aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button></div>
+    <div id="camera-view" class="camera-view">
+      <video id="camera" autoplay playsinline muted></video>
+      <div class="ar-reticle" aria-hidden="true"><svg id="ar-arrow" hidden><use href="/assets/icons.svg#arrow"/></svg></div>
+      <div id="ar-bearing" class="ar-bearing"></div>
+    </div>
+    <p id="ar-status" role="status">Benarkan akses kamera dan lokasi untuk bermula.</p>
+    <button type="button" id="retry-ar" class="secondary" hidden>Cuba lagi</button>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,113 @@
+:root {
+  color-scheme: light;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  color: #192b26;
+  background: #f4f5ee;
+  --muted: #53665b;
+  --line: #dde4d9;
+  --white: #fffefa;
+  --green: #245c47;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+button, select { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid #ad681d; outline-offset: 3px; }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex: none; vertical-align: middle; }
+.site-header { background: #fffefa; border-bottom: 1px solid var(--line); }
+.header-inner, .shell { width: min(100% - 48px, 1040px); margin-inline: auto; }
+.header-inner { min-height: 75px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 18px; line-height: 1.05; font-weight: 740; flex: none; }
+.brand small { display: block; font-size: 11px; font-weight: 620; color: var(--muted); letter-spacing: .075em; text-transform: uppercase; margin-top: 5px; }
+.brand-mark, .feature-icon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 12px; }
+.brand-mark { background: #214b3c; color: #f9eee0; }
+.location-button { display: flex; align-items: center; gap: 8px; min-height: 42px; border: 1px solid #d9e2d9; border-radius: 999px; background: #f6f9f3; padding: 7px 14px; color: #224636; font-size: .82rem; font-weight: 700; min-width: 0; }
+#top-zone { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.location-button svg { width: 17px; height: 17px; }
+.location-button:hover { background: #e9f1e6; }
+.shell { padding-block: 36px 44px; }
+.intro, .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; }
+h1, .hero h2 { font-family: Georgia, serif; font-weight: normal; letter-spacing: -.047em; }
+h1 { font-size: clamp(2.15rem, 5vw, 3.25rem); line-height: 1.04; }
+#today { margin-top: 10px; color: var(--muted); font-size: .94rem; }
+.zone-line { color: var(--muted); font-size: .79rem; text-align: right; padding: 0 0 3px; }
+.hero { margin-top: 22px; height: clamp(236px, 25vw, 285px); border-radius: 23px; background: linear-gradient(90deg, #101e22dd, #10212430 75%), url("/assets/masjid-senja.jpg") 63% 49% / cover #102124; color: #fffdf3; display: flex; align-items: center; overflow: hidden; }
+.hero-content { padding: 23px clamp(24px, 5vw, 54px); }
+.hero-label { display: flex; align-items: center; gap: 9px; font-size: .7rem; letter-spacing: .17em; font-weight: 690; color: #e1e9d9; }
+.hero-label span { width: 7px; height: 7px; border-radius: 50%; background: #d7ed9a; box-shadow: 0 0 13px #d7ed9a80; }
+.hero h2 { font-size: clamp(3.6rem, 8vw, 5.45rem); line-height: .98; margin: 10px 0 7px; }
+.hero-clock { font-weight: 650; font-size: 1.65rem; font-variant-numeric: tabular-nums; }
+.hero-countdown { color: #e0eadc; font-size: .87rem; margin-top: 8px; min-height: 1.3em; }
+.prayer-section { margin-top: 28px; }
+.section-heading { margin-bottom: 12px; align-items: center; }
+.section-heading h2, .feature h2 { font-size: 1.18rem; letter-spacing: -.025em; }
+.section-heading a { color: #365949; font-size: .77rem; text-underline-offset: 3px; text-decoration-color: #8da396; }
+.section-heading a svg { width: 13px; height: 13px; }
+#schedule-status:empty { display: none; }
+#schedule-status { padding: 13px; border-radius: 10px; margin-bottom: 10px; background: #e9eee5; font-size: .87rem; }
+.prayers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; margin: 0; padding: 0; list-style: none; }
+.prayers li { background: var(--white); border: 1px solid var(--line); border-radius: 15px; min-width: 0; padding: 13px 13px 14px; }
+.prayers li[aria-current] { background: #e6eedf; border-color: #9fb99c; }
+.prayers svg { display: block; color: #496e56; width: 21px; height: 21px; }
+.prayers span { display: block; color: var(--muted); font-weight: 620; font-size: .78rem; margin-block: 7px 4px; }
+.prayers time { font-size: clamp(1.15rem, 2.7vw, 1.55rem); font-weight: 680; font-variant-numeric: tabular-nums; line-height: 1; }
+.features { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 21px; }
+.feature { min-width: 0; min-height: 187px; padding: 18px 21px; overflow: hidden; position: relative; isolation: isolate; border: 1px solid var(--line); border-radius: 19px; }
+.ramadan { background: #f2eddb; border-color: #e7ddc4; }
+.qibla { background: #eaf0e5; }
+.feature-heading { display: flex; align-items: center; gap: 10px; }
+.feature-icon { width: 34px; height: 34px; border-radius: 10px; color: #315b46; background: #dce8d9; }
+.ramadan .feature-icon { color: #79561f; background: #eae0c5; }
+.feature-icon svg { width: 20px; height: 20px; }
+.ramadan-number { display: flex; align-items: baseline; gap: 7px; margin-top: 8px; font-weight: 650; }
+.ramadan-number strong { font: normal 2.75rem/1.04 Georgia, serif; letter-spacing: -.05em; color: #5b411d; }
+.ramadan a { display: inline-block; font-size: .81rem; font-weight: 620; text-underline-offset: 3px; margin-top: 4px; }
+.feature p { color: #4d5e50; font-size: .82rem; line-height: 1.45; margin-top: 7px; }
+.qibla p { max-width: 250px; margin-block: 11px 13px; }
+.ramadan-decoration { position: absolute; z-index: -1; top: 22px; right: 19px; width: 120px; height: 120px; border-radius: 50%; box-shadow: -18px 18px 0 0 #dccba769; transform: rotate(1deg); }
+.compass-decoration { position: absolute; z-index: -1; right: -8px; bottom: -29px; width: 164px; height: 164px; border: 1px solid #8ba58a55; border-radius: 50%; display: grid; place-items: center; color: #71927740; }
+.compass-decoration::after { content: ""; position: absolute; inset: 13px; border: 1px dashed #8ba58a65; border-radius: inherit; }
+.compass-decoration svg { transform: rotate(-53deg); width: 54px; height: 54px; }
+.primary, .secondary, .icon-button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 9px 14px; min-height: 42px; font-weight: 690; font-size: .85rem; border-radius: 10px; border: 1px solid transparent; }
+.primary { background: #24513e; color: #fff; }
+.primary:hover { background: #32644e; }
+.primary svg { width: 17px; height: 17px; }
+.secondary { background: #edf3e9; color: #214936; border-color: #d5e3d3; }
+dialog { width: min(500px, calc(100% - 28px)); max-height: calc(100% - 28px); background: #fffefa; color: #192b26; border: 1px solid var(--line); border-radius: 20px; padding: 19px; box-shadow: 0 18px 56px #162b2444; }
+dialog::backdrop { background: #0b221bb3; }
+.dialog-header { display: flex; justify-content: space-between; align-items: center; gap: 9px; margin-bottom: 12px; }
+.dialog-header h2 { font-size: 1.27rem; }
+.icon-button { background: #edf3e9; color: #214936; padding: 6px; min-width: 42px; }
+dialog p { color: var(--muted); margin-bottom: 10px; font-size: .9rem; }
+#zone-form { display: grid; justify-items: start; gap: 8px; margin-top: 19px; }
+#zone-form label { font-size: .86rem; font-weight: 700; }
+select { border: 1px solid #a5b6a6; border-radius: 8px; background: white; width: 100%; min-height: 46px; color: #172820; padding: 7px 10px; }
+.camera-view { height: min(57vh, 510px); position: relative; overflow: hidden; background: #10271f; border-radius: 14px; }
+.camera-view video { width: 100%; height: 100%; object-fit: cover; }
+.ar-reticle { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 126px; height: 126px; border: 2px solid #fff9; border-radius: 50%; box-shadow: 0 0 0 10px #0003; background: #122e2080; display: grid; place-items: center; }
+.ar-reticle svg { width: 63px; height: 63px; color: #f8e59b; }
+.camera-view.aligned .ar-reticle { background: #194f2ed9; border-color: #d8ffad; }
+.camera-view.aligned svg { color: #d8ffad; }
+.ar-bearing { position: absolute; inset: auto 12px 13px; color: white; font-size: .86rem; background: #0c1b16d9; text-align: center; border-radius: 8px; padding: 8px; }
+.ar-bearing:empty { display: none; }
+#ar-status { margin-block: 13px 0; min-height: 2.6em; }
+#retry-ar { margin-top: 8px; }
+@media (max-width: 700px) {
+  .header-inner, .shell { width: min(100% - 30px, 1040px); }
+  .header-inner { min-height: 62px; }
+  .shell { padding-block: 23px 30px; }
+  .intro { align-items: start; flex-direction: column; gap: 7px; }
+  .zone-line { text-align: left; padding: 0; }
+  .hero { margin-top: 15px; background-position: 69% 50%; }
+  .prayers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 500px) {
+  .features { grid-template-columns: 1fr; }
+  .feature { min-height: 154px; }
+  .location-button { padding-inline: 9px; }
+  .brand { gap: 7px; font-size: 16px; }
+  .brand-mark { width: 34px; height: 34px; }
+}

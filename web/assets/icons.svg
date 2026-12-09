@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mark" viewBox="0 0 24 24"><path d="M4 20V10c3-1 5-3 8-7 3 4 5 6 8 7v10M4 20h16M9 20v-5a3 3 0 0 1 6 0v5"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-8 8m7 1v5H5V6h5"/></symbol>
+  <symbol id="sunrise" viewBox="0 0 24 24"><path d="M3 18h18M7 15a5 5 0 0 1 10 0M12 3v3M4.5 7l2 2m13-2-2 2M3 21h18"/></symbol>
+  <symbol id="sunset" viewBox="0 0 24 24"><path d="M3 16h18M6 20h12M7 16a5 5 0 0 1 10 0m-5-8V4M5 8l2 2m12-2-2 2"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></symbol>
+  <symbol id="cloud-sun" viewBox="0 0 24 24"><path d="M6 12a4 4 0 1 1 7-5m-3-4V2M3 5l1 1m12-1-1 1M2 11h2m3 9h11a3 3 0 0 0 0-6 5 5 0 0 0-9-1 3.6 3.6 0 0 0-2 7Z"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M19.5 15A9 9 0 0 1 9 4a8.5 8.5 0 1 0 10.5 11Z"/><path d="M16 4v4m-2-2h4"/></symbol>
+  <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6 6-2Z"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M8 6l1.5-2h5L16 6h5v13H3V6Z"/><circle cx="12" cy="12.5" r="3.5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1 21 22 12 17 3 22Z"/></symbol>
+</svg>

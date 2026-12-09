@@ -1,0 +1,14 @@
+{
+  "name": "app-waktu-solat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test scripts/core.test.mjs",
+    "test:browser": "node scripts/test-browser.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

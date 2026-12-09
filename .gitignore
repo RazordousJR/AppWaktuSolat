@@ -1,0 +1,9 @@
+.tools/
+node_modules/
+.gradle/
+**/build/
+local.properties
+dist/
+evidence/
+*.tmp
+*.jks
