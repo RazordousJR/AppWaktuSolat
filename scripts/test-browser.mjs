@@ -103,8 +103,50 @@ try {
   const track = await mobile.page.evaluateHandle(() => document.querySelector('#camera').srcObject.getVideoTracks()[0]);
   await mobile.page.getByRole('button', { name: 'Tutup kamera' }).click();
   await mobile.page.waitForFunction((item) => item.readyState === 'ended', track);
-  assert.deepEqual(seenErrors, []);
+  await mobile.context.close();
   log.push('AR: strim kamera ujian, putaran 70°, penjajaran kiblat, kamera dilepaskan selepas dialog ditutup.');
+
+  const tools = await open({ width: 430, height: 900 }, ['geolocation', 'camera']);
+  await tools.context.addInitScript(() => {
+    const settings = { reminder: false, azan: false, notifications: false, exact: false, scheduled: false };
+    const calls = [];
+    window.testAndroid = { settings, calls };
+    window.WaktuSolatAndroid = {
+      getSettings: () => JSON.stringify(settings),
+      setOption: (key, value) => { settings[key] = value; calls.push(['toggle', key, value]); },
+      selectZone: (code) => calls.push(['zone', code]),
+      updateSchedule: (code, rows) => { settings.scheduled = !!Object.keys(JSON.parse(rows)).length; },
+      openNotificationPermission: () => { settings.notifications = true; window.dispatchEvent(new Event('prayer-permissions')); },
+      openExactAlarmPermission: () => { settings.exact = true; window.dispatchEvent(new Event('prayer-permissions')); },
+      sharePhoto: (jpeg) => { calls.push(['photo', jpeg.startsWith('/9j/'), jpeg.length]); return true; },
+    };
+  });
+  await tools.page.goto(url);
+  const reminder = tools.page.getByRole('switch', { name: 'Ingatkan 5 minit sebelum waktu' });
+  const azan = tools.page.getByRole('switch', { name: 'Mainkan azan apabila masuk waktu' });
+  await reminder.check();
+  assert.equal(await azan.isChecked(), false);
+  await azan.check();
+  await tools.page.getByRole('button', { name: 'Benarkan notifikasi' }).click();
+  await tools.page.getByRole('button', { name: 'Benarkan penggera tepat' }).click();
+  await tools.page.getByText('Dijadualkan mengikut zon waktu solat.').waitFor();
+  await azan.uncheck();
+  assert.ok(await reminder.isChecked());
+  await tools.page.locator('.daily-tools').screenshot({ path: path('pelayar-peringatan-foto.png') });
+  await tools.page.getByRole('button', { name: 'Buka kamera', exact: true }).click();
+  const capture = tools.page.getByRole('button', { name: 'Tangkap gambar' });
+  await capture.click();
+  await tools.page.getByRole('img', { name: 'Pratonton gambar yang diambil' }).waitFor();
+  assert.equal(await tools.page.locator('#photo-video').evaluate((element) => element.srcObject), null);
+  await tools.page.getByRole('button', { name: 'Ambil semula' }).click();
+  await capture.click();
+  await tools.page.getByRole('button', { name: 'Kongsi ke Instagram' }).click();
+  await tools.page.waitForFunction(() => window.testAndroid.calls.some(([key, jpeg, length]) => key === 'photo' && jpeg && length > 100));
+  await tools.page.locator('#photo-dialog').screenshot({ path: path('pelayar-pratonton-foto.png') });
+  await tools.context.close();
+  assert.deepEqual(seenErrors, []);
+  log.push('Peringatan dan azan: dua suis bebas, aliran izin notifikasi dan penggera tepat (Android disimulasi).');
+  log.push('Kamera: tangkap, pratonton, ambil semula dan serahkan JPEG ke fungsi kongsi (Android disimulasi).');
   await writeFile(new URL('ujian-pelayar.txt', evidence), log.join('\n') + '\n');
   console.log(log.join('\n'));
 } finally {

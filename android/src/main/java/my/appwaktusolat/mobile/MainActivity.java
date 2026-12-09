@@ -2,6 +2,7 @@ package my.appwaktusolat.mobile;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.ClipData;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
@@ -14,6 +15,7 @@ import android.hardware.SensorManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -36,6 +38,7 @@ public final class MainActivity extends Activity implements SensorEventListener 
     private static final String ORIGIN = "https://" + HOST;
     private static final int LOCATION = 10;
     private static final int CAMERA = 11;
+    private static final int NOTIFICATIONS = 12;
     private static final int BACKGROUND = Color.rgb(244, 245, 238);
 
     private WebView web;
@@ -88,6 +91,7 @@ public final class MainActivity extends Activity implements SensorEventListener 
         web.getSettings().setAllowContentAccess(false);
         web.getSettings().setMediaPlaybackRequiresUserGesture(false);
         web.addJavascriptInterface(new HeadingBridge(), "KiblatAndroid");
+        web.addJavascriptInterface(new PrayerBridge(), "WaktuSolatAndroid");
         web.setWebViewClient(new LocalAssets());
         web.setWebChromeClient(new AppPermissions());
         web.loadUrl(ORIGIN + "/");
@@ -221,6 +225,11 @@ public final class MainActivity extends Activity implements SensorEventListener 
 
     @Override public void onRequestPermissionsResult(int code, String[] names, int[] results) {
         super.onRequestPermissionsResult(code, names, results);
+        if (code == NOTIFICATIONS) {
+            PrayerAlarms.schedule(this);
+            updatePrayerPermissions();
+            return;
+        }
         if (code != pendingPermission) return;
         pendingPermission = 0;
         if (code == LOCATION) finishLocation(granted(Manifest.permission.ACCESS_COARSE_LOCATION));
@@ -245,6 +254,75 @@ public final class MainActivity extends Activity implements SensorEventListener 
         @JavascriptInterface public void stopHeading() {
             runOnUiThread(MainActivity.this::stopHeading);
         }
+    }
+
+    private final class PrayerBridge {
+        @JavascriptInterface public String getSettings() { return PrayerAlarms.settings(MainActivity.this); }
+
+        @JavascriptInterface public void setOption(String type, boolean enabled) {
+            PrayerAlarms.setOption(MainActivity.this, type, enabled);
+        }
+
+        @JavascriptInterface public void selectZone(String zone) {
+            PrayerAlarms.selectZone(MainActivity.this, zone);
+        }
+
+        @JavascriptInterface public void updateSchedule(String zone, String rows) {
+            PrayerAlarms.merge(MainActivity.this, zone, rows);
+        }
+
+        @JavascriptInterface public void openNotificationPermission() {
+            runOnUiThread(() -> {
+                if (Build.VERSION.SDK_INT >= 33 && !granted(Manifest.permission.POST_NOTIFICATIONS)
+                    && (!getPreferences(MODE_PRIVATE).getBoolean("askedNotifications", false)
+                        || shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS))) {
+                    getPreferences(MODE_PRIVATE).edit().putBoolean("askedNotifications", true).apply();
+                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, NOTIFICATIONS);
+                } else {
+                    startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName()));
+                }
+            });
+        }
+
+        @JavascriptInterface public void openExactAlarmPermission() {
+            if (Build.VERSION.SDK_INT >= 31) {
+                runOnUiThread(() -> {
+                    try {
+                        startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                            Uri.parse("package:" + getPackageName())));
+                    } catch (android.content.ActivityNotFoundException missing) {
+                        startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.parse("package:" + getPackageName())));
+                    }
+                });
+            }
+        }
+
+        @JavascriptInterface public boolean sharePhoto(String jpeg) {
+            try {
+                Uri uri = PhotoShareProvider.save(MainActivity.this, jpeg);
+                runOnUiThread(() -> {
+                    Intent send = new Intent(Intent.ACTION_SEND).setType("image/jpeg").putExtra(Intent.EXTRA_STREAM, uri);
+                    send.setClipData(ClipData.newUri(getContentResolver(), "Waktu Solat", uri));
+                    send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    startActivity(Intent.createChooser(send, "Kongsi gambar"));
+                });
+                return true;
+            } catch (IOException | IllegalArgumentException invalid) {
+                return false;
+            }
+        }
+    }
+
+    private void updatePrayerPermissions() {
+        if (web != null) web.evaluateJavascript("window.dispatchEvent(new Event('prayer-permissions'))", null);
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        PrayerAlarms.schedule(this);
+        updatePrayerPermissions();
     }
 
     private void stopHeading() {

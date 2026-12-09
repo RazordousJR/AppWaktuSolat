@@ -10,6 +10,7 @@
   <symbol id="moon" viewBox="0 0 24 24"><path d="M19.5 15A9 9 0 0 1 9 4a8.5 8.5 0 1 0 10.5 11Z"/><path d="M16 4v4m-2-2h4"/></symbol>
   <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6 6-2Z"/></symbol>
   <symbol id="camera" viewBox="0 0 24 24"><path d="M8 6l1.5-2h5L16 6h5v13H3V6Z"/><circle cx="12" cy="12.5" r="3.5"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M9 19a3 3 0 0 0 6 0m4-3H5c2-2 2-3 2-7a5 5 0 1 1 10 0c0 4 0 5 2 7Z"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1 21 22 12 17 3 22Z"/></symbol>
 </svg>

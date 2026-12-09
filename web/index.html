@@ -69,6 +69,31 @@
         <div class="compass-decoration" aria-hidden="true"><svg><use href="/assets/icons.svg#arrow"/></svg></div>
       </section>
     </div>
+    <div class="features daily-tools">
+      <section class="feature reminders" aria-labelledby="reminder-title">
+        <div class="feature-heading">
+          <span class="feature-icon"><svg aria-hidden="true"><use href="/assets/icons.svg#bell"/></svg></span>
+          <h2 id="reminder-title">Peringatan solat</h2>
+        </div>
+        <div class="prayer-options">
+          <label><span>Ingatkan 5 minit sebelum waktu</span><input id="reminder-toggle" type="checkbox" role="switch" disabled></label>
+          <label><span>Mainkan azan apabila masuk waktu</span><input id="azan-toggle" type="checkbox" role="switch" disabled></label>
+        </div>
+        <p id="prayer-settings-status" role="status">Tersedia dalam app Android.</p>
+        <div class="action-row">
+          <button type="button" class="secondary" id="prayer-notifications" hidden>Benarkan notifikasi</button>
+          <button type="button" class="secondary" id="prayer-exact" hidden>Benarkan penggera tepat</button>
+        </div>
+      </section>
+      <section class="feature photo-feature" aria-labelledby="photo-title">
+        <div class="feature-heading">
+          <span class="feature-icon"><svg aria-hidden="true"><use href="/assets/icons.svg#camera"/></svg></span>
+          <h2 id="photo-title">Gambar momen solat</h2>
+        </div>
+        <p>Ambil gambar dan kongsi ke Instagram apabila anda bersedia.</p>
+        <button type="button" class="primary" id="open-photo"><svg aria-hidden="true"><use href="/assets/icons.svg#camera"/></svg> Buka kamera</button>
+      </section>
+    </div>
   </main>
   <dialog id="location-dialog" aria-labelledby="location-title">
     <div class="dialog-header"><h2 id="location-title">Lokasi solat</h2><button type="button" class="icon-button" id="close-location" aria-label="Tutup lokasi"><svg aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button></div>
@@ -89,6 +114,19 @@
     </div>
     <p id="ar-status" role="status">Benarkan akses kamera dan lokasi untuk bermula.</p>
     <button type="button" id="retry-ar" class="secondary" hidden>Cuba lagi</button>
+  </dialog>
+  <dialog id="photo-dialog" aria-labelledby="photo-dialog-title">
+    <div class="dialog-header"><h2 id="photo-dialog-title">Ambil gambar</h2><button type="button" class="icon-button" id="close-photo" aria-label="Tutup gambar"><svg aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button></div>
+    <div class="camera-view photo-view">
+      <video id="photo-video" autoplay playsinline muted></video>
+      <img id="photo-preview" alt="Pratonton gambar yang diambil" hidden>
+    </div>
+    <p id="photo-status" role="status"></p>
+    <div class="action-row">
+      <button type="button" class="primary" id="capture-photo" disabled>Tangkap gambar</button>
+      <button type="button" class="secondary" id="retake-photo" hidden>Ambil semula</button>
+      <button type="button" class="primary" id="share-photo" hidden>Kongsi ke Instagram</button>
+    </div>
   </dialog>
 </body>
 </html>

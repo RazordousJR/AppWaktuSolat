@@ -2,12 +2,14 @@ import {
   cameraHeading, daysToRamadan, findZone, isoDay, normalize, prayers,
   qibla, ramadan, readSchedule, turnBy, upcoming, zoneTime,
 } from './core.js';
+import { setupPhoto } from './photo.js';
 
 const $ = (id) => document.getElementById(id);
 const icons = (name) => '<svg aria-hidden="true"><use href="/assets/icons.svg#' + name + '"/></svg>';
 const longDate = new Intl.DateTimeFormat('ms-MY', { dateStyle: 'full', timeZone: zoneTime });
 const shortDate = new Intl.DateTimeFormat('ms-MY', { dateStyle: 'long', timeZone: zoneTime });
 const endpoint = 'https://www.e-solat.gov.my/index.php?r=esolatApi/TakwimSolat&period=month&zone=';
+const androidTools = window.WaktuSolatAndroid;
 const byCode = new Map();
 let zoneMap;
 let activeZone = null;
@@ -34,6 +36,34 @@ function locationMessage(message) {
   updateText('zone-status', message);
   updateText('location-detail', message);
 }
+function updatePrayerOptions() {
+  if (!androidTools) return;
+  const settings = JSON.parse(androidTools.getSettings());
+  const enabled = settings.reminder || settings.azan;
+  $('reminder-toggle').checked = settings.reminder;
+  $('azan-toggle').checked = settings.azan;
+  $('prayer-notifications').hidden = !enabled || settings.notifications;
+  $('prayer-exact').hidden = !enabled || settings.exact;
+  updateText('prayer-settings-status', !enabled ? 'Aktifkan peringatan atau azan bila diperlukan.'
+    : !settings.notifications || !settings.exact ? 'Benarkan akses yang diperlukan untuk berbunyi tepat pada waktunya.'
+    : settings.scheduled ? 'Dijadualkan mengikut zon waktu solat.'
+    : 'Menunggu jadual e-Solat. Semak pilihan zon dan sambungan internet.');
+}
+if (androidTools) {
+  for (const key of ['reminder', 'azan']) {
+    const input = $(key + '-toggle');
+    input.disabled = false;
+    input.onchange = () => {
+      androidTools.setOption(key, input.checked);
+      updatePrayerOptions();
+    };
+  }
+  $('prayer-notifications').onclick = () => androidTools.openNotificationPermission();
+  $('prayer-exact').onclick = () => androidTools.openExactAlarmPermission();
+  window.addEventListener('prayer-permissions', updatePrayerOptions);
+  updatePrayerOptions();
+}
+setupPhoto(androidTools);
 function tick() {
   const now = new Date();
   const date = isoDay(now);
@@ -96,6 +126,11 @@ async function chooseZone(code, message) {
   const cache = stored('jadual:' + code);
   const date = isoDay(new Date());
   schedule = cache?.schedule ?? {};
+  if (androidTools) {
+    androidTools.selectZone(code);
+    if (cache?.schedule) androidTools.updateSchedule(code, JSON.stringify(cache.schedule));
+    updatePrayerOptions();
+  }
   updateText('schedule-status', schedule[date] ? '' : 'Mengambil jadual e-Solat JAKIM…');
   tick();
   if (schedule[date] && Date.now() - cache.fetched < 86400000) return;
@@ -107,6 +142,8 @@ async function chooseZone(code, message) {
     store('jadual:' + code, { fetched: Date.now(), schedule: result });
     if (request !== scheduleRequest) return;
     schedule = result;
+    androidTools?.updateSchedule(code, JSON.stringify(result));
+    updatePrayerOptions();
     updateText('schedule-status', '');
   } catch {
     if (request !== scheduleRequest) return;

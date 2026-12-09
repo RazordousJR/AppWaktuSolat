@@ -2,6 +2,12 @@
 
 App Bahasa Melayu untuk melihat waktu solat hari ini mengikut zon, mengira hari ke Ramadan dan mencari arah kiblat melalui kamera belakang. Buka app dan benarkan lokasi tepat untuk pemilihan zon automatik. Pemilih zon boleh digunakan sekiranya lokasi disekat atau tidak dapat dipadankan.
 
+## Peringatan, azan dan gambar
+
+- Hidupkan mana-mana suis di **Peringatan solat**, kemudian benarkan notifikasi dan penggera tepat apabila app memintanya. Android menggunakan jadual zon terakhir yang dipilih, termasuk apabila skrin app ditutup. Buka semula app selepas paksa henti atau selepas bertukar kawasan supaya zon dan penggera disemak.
+- Azan menggunakan kelantangan penggera telefon. Tekan **Hentikan azan** pada notifikasi untuk menghentikan rakaman semasa. Rakaman yang sama digunakan untuk kelima-lima waktu, daripada [Beautiful adhan oleh Adam-synagda](https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg), berlesen [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- Buka kamera di **Gambar momen solat**, tangkap gambar, semak pratonton dan tekan **Kongsi ke Instagram**. Pilih Instagram dalam menu Android jika app itu dipasang dan menawarkan perkongsian foto. Penerbitan disahkan di Instagram.
+
 ## Pelayar
 
 ```sh

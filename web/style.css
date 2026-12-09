@@ -67,6 +67,20 @@ h1 { font-size: clamp(2.15rem, 5vw, 3.25rem); line-height: 1.04; }
 .ramadan a { display: inline-block; font-size: .81rem; font-weight: 620; text-underline-offset: 3px; margin-top: 4px; }
 .feature p { color: #4d5e50; font-size: .82rem; line-height: 1.45; margin-top: 7px; }
 .qibla p { max-width: 250px; margin-block: 11px 13px; }
+.daily-tools { margin-top: 14px; }
+.daily-tools .feature { background: var(--white); }
+.photo-feature p { margin-block: 12px 14px; }
+.prayer-options { display: grid; gap: 2px; margin-top: 9px; }
+.prayer-options label { display: flex; min-height: 36px; justify-content: space-between; align-items: center; gap: 12px; font-size: .86rem; }
+.prayer-options input { appearance: none; width: 40px; height: 23px; margin: 0; border-radius: 99px; background: #cdd8cf; position: relative; flex: none; cursor: pointer; }
+.prayer-options input::before { content: ""; position: absolute; top: 3px; left: 3px; width: 17px; height: 17px; border-radius: 50%; background: white; }
+.prayer-options input:checked { background: #24513e; }
+.prayer-options input:checked::before { left: 20px; }
+.prayer-options input:disabled { opacity: .55; cursor: default; }
+.prayer-options input:focus-visible { outline: 3px solid #ad681d; outline-offset: 3px; }
+.action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+#photo-status { margin-top: 11px; }
+.photo-view video, .photo-view img { width: 100%; height: 100%; object-fit: contain; }
 .ramadan-decoration { position: absolute; z-index: -1; top: 22px; right: 19px; width: 120px; height: 120px; border-radius: 50%; box-shadow: -18px 18px 0 0 #dccba769; transform: rotate(1deg); }
 .compass-decoration { position: absolute; z-index: -1; right: -8px; bottom: -29px; width: 164px; height: 164px; border: 1px solid #8ba58a55; border-radius: 50%; display: grid; place-items: center; color: #71927740; }
 .compass-decoration::after { content: ""; position: absolute; inset: 13px; border: 1px dashed #8ba58a65; border-radius: inherit; }
