@@ -14,7 +14,9 @@ import android.hardware.SensorManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.View;
 import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.webkit.GeolocationPermissions;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
@@ -68,11 +70,11 @@ public final class MainActivity extends Activity implements SensorEventListener 
         });
         if (Build.VERSION.SDK_INT >= 30) {
             getWindow().setDecorFitsSystemWindows(false);
-            getWindow().getInsetsController().setSystemBarsAppearance(24, 24);
         } else {
             getWindow().setStatusBarColor(BACKGROUND);
             getWindow().setNavigationBarColor(BACKGROUND);
-            getWindow().getDecorView().setSystemUiVisibility(8208);
+            getWindow().getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         }
 
         web = new WebView(this);
@@ -89,6 +91,18 @@ public final class MainActivity extends Activity implements SensorEventListener 
         web.setWebViewClient(new LocalAssets());
         web.setWebChromeClient(new AppPermissions());
         web.loadUrl(ORIGIN + "/");
+    }
+
+    @Override public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsController controller = getWindow().getInsetsController();
+            if (controller != null) {
+                int lightBars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                    | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                controller.setSystemBarsAppearance(lightBars, lightBars);
+            }
+        }
     }
 
     private static boolean isLocal(Uri url) {
