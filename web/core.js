@@ -14,7 +14,7 @@ export const prayers = [
 ];
 export const obligatory = prayers.filter(([key]) => key !== 'syuruk');
 const clockPattern = /^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/;
-const malayMonths = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
+const malayMonths = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'];
 const englishMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export function readSchedule(payload, zone) {

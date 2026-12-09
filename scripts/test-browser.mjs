@@ -80,7 +80,12 @@ try {
   });
   await mobile.page.goto(url);
   await mobile.page.getByRole('button', { name: 'Buka Kamera AR' }).click();
-  await mobile.page.getByText('Pegang telefon tegak dan halakan kamera ke hadapan.').waitFor();
+  try {
+    await mobile.page.waitForFunction(() => document.querySelector('#ar-status').textContent.includes('halakan kamera')
+      && document.querySelector('#camera').readyState >= 2);
+  } catch (error) {
+    throw new Error('Kamera AR: ' + await mobile.page.locator('#ar-status').innerText(), { cause: error });
+  }
   const qiblaBearing = qibla(location.latitude, location.longitude);
   const heading = (value) => mobile.page.evaluate((angle) => {
     window.dispatchEvent(new DeviceOrientationEvent('deviceorientationabsolute',

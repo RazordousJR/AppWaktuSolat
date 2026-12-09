@@ -26,9 +26,10 @@ test('Uses the Malaysian day and reports today, Ramadan and end of takwim', () =
 test('Parses JAKIM times, rejects a wrong zone and counts through midnight', () => {
   const row = { date: '09-Dis-2026', fajr: '05:55:00', syuruk: '07:06:00',
     dhuhr: '13:08:00', asr: '16:32:00', maghrib: '19:06:00', isha: '20:22:00' };
-  const payload = { zone: 'WLY01', prayerTime: [row, { ...row, date: '10-Dis-2026' }] };
+  const payload = { zone: 'WLY01', prayerTime: [row, { ...row, date: '10-Dis-2026' }, { ...row, date: '05-Ogos-2026' }] };
   assert.throws(() => readSchedule(payload, 'JHR02'));
   const schedule = readSchedule(payload, 'WLY01');
+  assert.ok(schedule['2026-08-05']);
   assert.equal(upcoming(schedule, new Date('2026-12-09T05:00:00+08:00')).key, 'fajr');
   assert.equal(upcoming(schedule, new Date('2026-12-09T06:00:00+08:00')).key, 'dhuhr');
   assert.equal(upcoming(schedule, new Date('2026-12-09T23:00:00+08:00')).timestamp,

@@ -195,6 +195,7 @@ window.addEventListener('kiblat-heading', (event) => presentHeading(event.detail
 
 function orientation(event) {
   if (event.absolute || event.type === 'deviceorientationabsolute') {
+    if (![event.alpha, event.beta, event.gamma].every(Number.isFinite)) return;
     presentHeading(cameraHeading(event));
   } else if (Number.isFinite(event.webkitCompassHeading) && event.webkitCompassAccuracy >= 0) {
     // Safari supplies a magnetic north reference for alpha.
